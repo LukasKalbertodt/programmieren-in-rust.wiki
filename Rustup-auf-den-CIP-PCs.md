@@ -29,11 +29,11 @@ Die Installationsroutine würde in etwa wie folgt aussehen. *Achtung*: Diese Bef
 Erstmal soll sich Rustup selber installieren, aber nicht im Heimatsverzeichnis. Dazu setzen wir die `$HOME` Variable auf ein temporäres Verzeichnis.
 
 ```
-export $HOME_BACKUP=$HOME
-export $TMP_PATH=/tmp/rustii
+export HOME_BACKUP=$HOME
+export TMP_PATH=/tmp/rustii
 
 mkdir $TMP_PATH
-export $HOME=$TMP_PATH
+export HOME=$TMP_PATH
 ```
 
 Als nächstes führen wir ganz normal die Installation durch:
@@ -42,19 +42,35 @@ Als nächstes führen wir ganz normal die Installation durch:
 curl https://sh.rustup.rs -sSf | sh
 ```
 
-Nun befinden sich `.cargo` und `.rustup` hoffentlich in `/tmp/rustii`.
+Nun befinden sich `.cargo` und `.rustup` hoffentlich in `/tmp/rustii`. Wir setzen eben noch die `$HOME` Variable auf den richtigen Wert zurück:
+
+```
+export HOME=$HOME_BACKUP
+```
 
 ### Verzeichnisse vorbereiten
 
-Nun richten wir uns die beiden Verzeichnisse im Heimatsverzeichnis manuell ein. Zuerste `.cargo`:
+Nun richten wir uns die beiden Verzeichnisse im Heimatsverzeichnis manuell ein und kopieren nach und nach die richtigen Daten aus dem temporären Verzeichnis rüber. Wir verlinken die wichtigen Ordner zu entsprechenden Ordnern in `/local`. Zuerste `.cargo`:
 
-```
-mkdir $HOME/.cargo
-cp $TMP_PATH/.cargo/env $HOME/.cargo/env
+```sh
+mkdir ~/.cargo 
+cp $TMP_PATH/.cargo/env ~/.cargo/env     # Von der Installation kopieren rüberkopieren
+cp -r $TMP_PATH/.cargo/bin ~/.cargo/bin  # Ebenso
 
-mkdir -p /local/.cargo/bin
-cp -r $TMP_PATH/.cargo/bin/* /local/.cargo/bin
-mkdir -p /local/.cargo/registry
-ln -s /local/.cargo/bin $HOME/.cargo/bin
-ln -s /local/.cargo/registry $HOME/.cargo/registry
+mkdir -p /local/$(whoami)/.cargo/registry          # in /local Ordner mit Nutzernamen anlegen
+ln -s /local/$(whoami)/.cargo/registry ~/.cargo/registry # link anlegen
 ```
+
+Und nun `.rustup` (bzw. `.multirust`!):
+
+```sh
+mkdir ~/.multirust/
+cp $TMP_PATH/.multirust/settings.toml ~/.multirust/     # Kleine Dateien rüberkopieren
+cp -r $TMP_PATH/.multirust/update-hashes ~/.multirust/
+
+mkdir -p /local/$(whoami)/.multirust/toolchains
+cp -r $TMP_PATH/.multirust/toolchains/* /local/.multirust/toolchains  # richtige Dateien kopieren
+ln -s /local/.multirust/toolchains ~/.multirust/toolchains  # link erstellen
+```
+
+Nachdem diese Ordnerstruktur dann eingerichtet ist, sollten `rustc`, `cargo` und `rustup` normal benutzbar sein. **Aber**: Natürlich sind diese nur auf dem PC benutzbar, auf dem ihr sie eingerichtet habt! `/local` ist lokal pro PC und wird nicht über das Netzwerk synchronisiert! Merkt euch also die Nummer.
