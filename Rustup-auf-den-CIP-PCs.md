@@ -73,4 +73,12 @@ cp -r $TMP_PATH/.multirust/toolchains/* /local/.multirust/toolchains  # richtige
 ln -s /local/.multirust/toolchains ~/.multirust/toolchains  # link erstellen
 ```
 
-Nachdem diese Ordnerstruktur dann eingerichtet ist, sollten `rustc`, `cargo` und `rustup` normal benutzbar sein. **Aber**: Natürlich sind diese nur auf dem PC benutzbar, auf dem ihr sie eingerichtet habt! `/local` ist lokal pro PC und wird nicht über das Netzwerk synchronisiert! Merkt euch also die Nummer.
+Eventuell ist es jetzt nötig den `$PATH` anzupassen. Das sollte durch folgenden Befehl gehen:
+
+```
+echo "source ~/.cargo/env" >> ~/.profile
+```
+
+Danach muss man sich aus- und wieder einloggen; das führt dazu, dass die `.profile` Datei geladen wird.
+
+Jetzt sollten `rustc`, `cargo` und `rustup` normal benutzbar sein. **Aber**: Natürlich sind diese nur auf dem PC benutzbar, auf dem ihr sie eingerichtet habt! `/local` ist lokal pro PC und wird nicht über das Netzwerk synchronisiert! Merkt euch also die Nummer.
