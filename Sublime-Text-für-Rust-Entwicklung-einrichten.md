@@ -3,7 +3,7 @@
 Sublime Text 3 ist der Editor, den ich (Lukas) fast immer nutze. Warum?
 
 - **Ausführungsgeschwindigkeit**: Kein Ruckeln, schnelle Suche, kann riesige Dateien öffnen, ...
-- **Hübsches, intuitives Nutzerinterface**: Jeder der Word bedienen kann, kann auch mit Sublime öffnen.
+- **Hübsches, intuitives Nutzerinterface**: Jeder der Word bedienen kann, kann auch mit Sublime umgehen.
 - **Features für Profis**: Zwar kann man als Word-Nutzer einsteigen, hat aber eine Vielzahl an Werkzeugen zur Verfügung, die ein extrem schnelles Arbeiten ermöglichen. Ob man nun vim-Profi, emacs-Profi oder Sublime-Profi ist: Bezogen auf die Arbeitsgeschwindigkeit spielt Sublime ganz oben mit. Die Bedienung dieser Profi-Features ist aber immer noch recht intuitiv und kommt besonders Nutzern entgegen, die schon in anderen grafischen Programmen viel mit Shortcuts gearbeitet haben.
 
 Was mag ich an Sublime nicht so gerne? Es ist nicht Open Source und die Art, wie es entwickelt wird, gefällt mir nicht. Das wäre der Hauptgrund für mich, eine Alternative zu suchen. Auch schade ist allerdings, dass Sublime Text keine Programming Ligatures unterstützt...
