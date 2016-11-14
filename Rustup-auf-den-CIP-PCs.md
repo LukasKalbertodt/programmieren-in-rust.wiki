@@ -50,7 +50,7 @@ export HOME=$HOME_BACKUP
 
 ### Verzeichnisse vorbereiten
 
-Nun richten wir uns die beiden Verzeichnisse im Heimatsverzeichnis manuell ein und kopieren nach und nach die richtigen Daten aus dem temporären Verzeichnis rüber. Wir verlinken die wichtigen Ordner zu entsprechenden Ordnern in `/local`. Zuerste `.cargo`:
+Nun richten wir uns die beiden Verzeichnisse im Heimatsverzeichnis manuell ein und kopieren nach und nach die richtigen Daten aus dem temporären Verzeichnis rüber. Wir verlinken die wichtigen Ordner zu entsprechenden Ordnern in `/local`. Zuerst `.cargo`:
 
 ```sh
 mkdir ~/.cargo 
@@ -69,8 +69,8 @@ cp $TMP_PATH/.multirust/settings.toml ~/.multirust/     # Kleine Dateien rüberk
 cp -r $TMP_PATH/.multirust/update-hashes ~/.multirust/
 
 mkdir -p /local/$(whoami)/.multirust/toolchains
-cp -r $TMP_PATH/.multirust/toolchains/* /local/.multirust/toolchains  # richtige Dateien kopieren
-ln -s /local/.multirust/toolchains ~/.multirust/toolchains  # link erstellen
+cp -r $TMP_PATH/.multirust/toolchains/* /local/$(whoami)/.multirust/toolchains  # richtige Dateien kopieren
+ln -s /local/$(whoami)/.multirust/toolchains ~/.multirust/toolchains  # link erstellen
 ```
 
 Eventuell ist es jetzt nötig den `$PATH` anzupassen. Das sollte durch folgenden Befehl gehen:
