@@ -44,4 +44,4 @@ Ab hier muss man sich nun einige Dinge selber einrichten. Dazu gehört auch auf 
 
 `git` sollte schon funktionieren. Rust kann man sich entweder neu installieren oder die Windows Version nutzen, in dem man sich Links zu `.cargo` und `.multirust` einrichtet. 
 
-Hier habe ich keine Zeit, alles genau zu erklären. Man muss sich leider selber dadurchkämpfen. 
+Hier habe ich keine Zeit, alles genau zu erklären. Man muss sich leider selber dadurchkämpfen (mit viel Googlen!).
