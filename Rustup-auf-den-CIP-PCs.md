@@ -39,7 +39,7 @@ export HOME=$TMP_PATH
 Als nächstes führen wir ganz normal die Installation durch:
 
 ```
-curl https://sh.rustup.rs -sSf | sh
+curl https://sh.rustup.rs -sSf | sh -s -- -y
 ```
 
 Nun befinden sich `.cargo` und `.rustup` hoffentlich in `/tmp/rustii`. Wir setzen eben noch die `$HOME` Variable auf den richtigen Wert zurück:
